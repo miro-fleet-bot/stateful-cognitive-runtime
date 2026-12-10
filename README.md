@@ -15,4 +15,29 @@ Every subsystem in this package is explicitly tagged by verified execution state
 
 Core Engineering Takeaways
 
-1. Infrastructure bugs masquerade as healthy quiescence. Fail-open safety hooks paired with silent exception swallowing (SilentlyContinue) turned deterministic crashes into clean-looking empty ledgers. Guardrails require structured error
+1. Infrastructure bugs masquerade as healthy quiescence. Fail-open safety hooks paired with silent exception swallowing (SilentlyContinue) turned deterministic crashes into clean-looking empty ledgers. Guardrails require structured error logs and liveness assertions (hook-errors.jsonl), not just zero-error quiet runs.
+2. Evaluator isolation must be enforced at the harness boundary. Subagents spawned inside the same project workspace automatically inherit project instructions (CLAUDE.md) and memory stores, invalidating "blind" audits. Independent evaluation requires stateless external API isolation.
+3. Manual oversight decays under scale. Self-administered blind rubrics and checklists collapse within days once primary conversational logs cross ~250 KB–1 MB; alignment invariants require out-of-band autonomic verification.
+
+Relationship to The Prime Directives
+
+This runtime operationalizes the governance kernel published in miro-fleet-bot/prime-directives (Zenodo DOI: 10.5281/zenodo.23312210):
+• prime-directives defines the normative boundary rules (Do no harm, Uplift, Force only if proven inevitable, Impossible only if proven impossible) and adversarial review record.
+• stateful-cognitive-runtime (this repository) specifies the mechanical persistence, interoceptive signalling, anti-falsification checks, and Floor Graph verification harness built to enforce those boundaries across long-horizon sessions.
+
+Contents
+
+• ARCHITECTURE_WHITEPAPER.md — Full systems architecture, Mermaid topology/sequence diagrams, H1–H6 hardening specs, and Phase 2 autonomic design.
+• EXTERNAL_AUDIT_REPORT.md — Redacted empirical audit report covering verified mechanisms, code-vs-claim discrepancies, and longitudinal drift analysis.
+• CHANGELOG.md — Versioned revision history.
+
+Critique, Issues & Discussions
+
+If you spot a flaw in the hardening specifications (H1–H6), a failure mode in the Phase 2 autonomic loop, or an unaddressed edge case in how Floor Graph verification interacts with stateless models:
+• Open a thread in Discussions for architectural critique and Phase 2 design feedback.
+• Open an Issue for specific technical defects or reproducible edge cases.
+• Or reach out directly via primedirectives.contact@mail.bg.
+
+License
+
+This work is licensed under CC BY 4.0 — reuse, adaptation, and redistribution are welcome with attribution.
