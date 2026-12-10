@@ -1,5 +1,5 @@
 Stateful Cognitive Runtime
-https://doi.org/10.5281/zenodo.25045938
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25045938.svg)](https://doi.org/10.5281/zenodo.25045938)
 
 Stateful continuity, hook-driven neuromodulation, and floor-bounded governance for stateless frontier reasoning models — validated against a 55-day empirical deployment audit.
 This repository documents an externalized cognitive, verification, and alignment runtime built around frozen frontier foundation models (Sonnet interactive links + local retrieval/routing services). Rather than presenting a polished theoretical pitch, it pairs the Phase 1 runtime specification with an unvarnished independent systems audit of what actually worked, what failed silently in production (H1–H6), and the Phase 2 autonomic architecture designed to close those loops.
